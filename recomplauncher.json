@@ -3,6 +3,7 @@
   "format": 1,
   "name": "Metal Gear Solid Touch · Patriots PC",
   "repo": "TheAti1/metal-gear-solid-touch-patriots",
+  "handles_discord_presence": true,
   "min": "0.90.0-beta.27",
   "requires": [
     "start",
