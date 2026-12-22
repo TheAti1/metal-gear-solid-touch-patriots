@@ -13,8 +13,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--schema', type=Path)
     args = parser.parse_args()
-    # Exact 2026-11-19 SDK snapshot, compared with both the guide's embedded
-    # schema and the published URL. No website/bot-policy dependency in CI.
+    # Exact 2026-12-22 copy of docs/recomplauncher.schema.json in the RecompLauncher repo,
+    # identical to the published URL. No website/bot-policy dependency in CI.
     schema = json.loads((args.schema or ROOT / 'tools/recomplauncher.schema.json').read_text(encoding='utf-8'))
     profile = json.loads((ROOT / 'recomplauncher.json').read_text(encoding='utf-8'))
     Draft7Validator.check_schema(schema)
