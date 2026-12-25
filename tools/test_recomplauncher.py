@@ -13,14 +13,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--schema', type=Path)
     args = parser.parse_args()
-    # Exact 2026-12-22 copy of docs/recomplauncher.schema.json in the RecompLauncher repo,
+    # Exact 2026-12-25 copy of docs/recomplauncher.schema.json in the RecompLauncher repo,
     # identical to the published URL. No website/bot-policy dependency in CI.
     schema = json.loads((args.schema or ROOT / 'tools/recomplauncher.schema.json').read_text(encoding='utf-8'))
     profile = json.loads((ROOT / 'recomplauncher.json').read_text(encoding='utf-8'))
     Draft7Validator.check_schema(schema)
     Draft7Validator(schema).validate(profile)
     assert profile['repo'] == 'TheAti1/metal-gear-solid-touch-patriots'
-    assert profile['start'] == {'program': ['Metal Gear Solid Touch.exe'], 'args': ['--recomplauncher']}
+    assert profile['start'] == {'program': ['Metal Gear Solid Touch.exe'], 'args': ['--recomplauncher'], 'opens': 'game'}
     assert not any(key in profile for key in ('game', 'prepare', 'inputs')), 'Prepared-package profile must not invent an input/setup/dump claim'
     assert profile['config'][0]['file'] == [{'path': '{install}/settings.json'}]
     assert not any(c.get('always') or c.get('new') or c.get('ensure') for c in profile['config']), 'Retain user preferences and game defaults'
